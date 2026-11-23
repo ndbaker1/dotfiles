@@ -46,8 +46,8 @@ command -v fish > /dev/null && export SHELL="$(which fish)"
 
 # ::: use a different login shell if interactive.
 
-if [ -n "$SHELL" ]; then
+if [ -n "$SHELL" ] && [ "$PROFILE_SHELL" != "$SHELL" ]; then
     case "$-" in
-        *i*) exec -l "$SHELL" ;;
+        *i*) export PROFILE_SHELL="$SHELL"; exec -l "$SHELL" ;;
     esac
 fi
