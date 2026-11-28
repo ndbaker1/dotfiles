@@ -1,6 +1,9 @@
 return {
     "nvim-tree/nvim-tree.lua",
     opts = {
+        filters = {
+            git_ignored = false,
+        },
         hijack_cursor = true,
         hijack_directories = { enable = true },
         update_focused_file = { enable = true },
